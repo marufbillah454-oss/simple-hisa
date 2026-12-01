@@ -1,0 +1,48 @@
+Simple hisab — ডেভেলপার নোট (v47)
+
+index.html একটাই ফাইল; ভেতরে একাধিক <script> ব্লক ক্রমানুসারে চলে। পরের ব্লকগুলো আগেরগুলোর ফাংশন
+window.xxx = function(){ আগেরটা ডাকে + নতুন কাজ } পদ্ধতিতে মুড়ে দেয়, তাই ব্লকের ক্রম বদলানো যাবে না।
+
+স্ক্রিপ্ট ব্লকের তালিকা (নিচের তালিকা v30.1-এর; v46-এ মোট ৩৮টি ইনলাইন ব্লক, ক্রম একই নিয়মে চলে; শেষের ব্লক v46 নিচের স্লাইড-লাইন) (ক্রম, আকার, প্রথম মন্তব্য/সূচনা):
+  1.     97 বাইট — try{if(localStorage.getItem("amarHisabLang")==="en")document.documentE
+  2.  21293 বাইট — let pendingEnc=null;const KEY='amarHisabData_v1';const _MIGMAP={'Cash'
+  3.   8094 বাইট — ---- v15 additions ----
+  4.   3561 বাইট — ---- v16 additions ----
+  5.   1107 বাইট — ---- v17: simpler screens ----
+  6.    398 বাইট — function pinUI(){const on=!!localStorage.getItem(PK);$('pinChip').text
+  7.    122 বাইট — const _st=window.switchTab;window.switchTab=function(t){_st(t);$('sumC
+  8.    617 বাইট — (function(){const O=['overview','add','transactions','debts','settings
+  9.    104 বাইট — document.addEventListener('contextmenu',e=>{if(!e.target.closest('inpu
+ 10.    596 বাইট — (function(){const O=['overview','add','transactions','debts','settings
+ 11.    954 বাইট — (function(){const PK2='amarHisabGPending',pend=v=>{try{v?localStorage.
+ 12.   5742 বাইট — (function(){ const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN
+ 13.   2675 বাইট — swipe: left = delete, right = edit
+ 14.   3705 বাইট — 1. persistent storage
+ 15.   4070 বাইট — ---- debts: progress bar + payment history ----
+ 16.   7300 বাইট — ===== 1. quick repeat =====
+ 17.   1246 বাইট — (function(){ const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN
+ 18.   6630 বাইট — ===== A. most-used category chips under the amount =====
+ 19.  14781 বাইট — (function(){ const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN
+ 20.  10878 বাইট — Word-compatible report export and Google Apps Script helper
+ 21.   1315 বাইট — v30.1: new-version notice (works with sw.js)
+ 22.   2577 বাইট — (function(){  const KEY='amarHisabGuideSeen_v1',steps=[   {icon:'💚',ti
+ 23.   1028 বাইট — (function(){  const form=document.getElementById('txForm'),type=docume
+ 24.   7264 বাইট — v18: IndexedDB mirror, daily local snapshots, persistent-storage request and recovery
+ 25.    484 বাইট — (function(){ const CUR=(()=>{try{return localStorage.getItem('amarHisa
+ 26.   8469 বাইট — (function(){ 'use strict'; const KEY='amarHisabData_v1', UNDO='ahUltim
+ 27.   1698 বাইট — v28: automatic daily file backup (IndexedDB copy and Google Docs backup already run automa
+ 28.  27308 বাইট — v30: English mode — translates the interface on the fly (switch from Settings > Language)
+
+ইংরেজি অনুবাদ: ব্লকে 'v30: English mode' (D অভিধান + EX অতিরিক্ত বাক্য + SUB নিয়ম + শব্দ-ভিত্তিক fbt)।
+নতুন বাংলা লেখা যোগ করলে ইংরেজি মোডে ধরতে EX-এ যোগ করুন (পুরো বাক্য) অথবা শব্দ/বাক্যাংশ যোগ করুন।
+Word রিপোর্ট: ইংরেজি মোডে Blob তৈরির সময় trDoc() দিয়ে অনূদিত হয়; <pre> ভেতরের JSON আর্কাইভ বদলানো হয় না।
+sw.js: অফলাইন ক্যাশ। index.html বদলালে sw.js-এর CACHE নামের সংখ্যা বাড়ান (এতে ব্যবহারকারী 'নতুন ভার্সন' বার্তা পাবে)।
+লেনদেন তালিকা: প্রথমে ২০০টি, 'আরও দেখান' চাপলে আরও ২০০টি (window.__txLim)।
+
+অ্যামাউন্ট যাচাই: txForm submit-এ Number.isFinite(amount)&&amount>0 না হলে সেভ হয় না।
+data হলো let ভেরিয়েবল, window.data নয়; অন্য ব্লক থেকে typeof data!=='undefined' দিয়ে ধরুন।
+
+v47: শেষ ব্লক — থিম মোড (amarHisabThemeMode), ভয়েস (SpeechRecognition + বাংলা সংখ্যা-শব্দ পার্সার parseVoice; amarHisabVoiceOn/amarHisabVoiceLang), রিমাইন্ডার (amarHisabRemind/Days/Hide; IndexedDB 'ahRemind' শুধু sw.js-এর periodicsync-এর জন্য)।
+setTheme মুড়ে নেওয়া হয়েছে: ব্যবহারকারী নিজে থিম বদলালে মুড স্পষ্ট (light/dark) হয়ে যায়।
+
+v48: অ্যাপের নাম এখন "Simple hisab" (শিরোনাম, আইকনের নাম, রিপোর্ট, নোটিশ, ডাউনলোড ফাইলের নাম)। ভেতরের কী-নাম (amarHisab…) ও ক্যাশ নাম ইচ্ছা করেই বদলানো হয়নি, নইলে আগের ডাটা হারিয়ে যেত।
